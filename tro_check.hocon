@@ -66,10 +66,10 @@ Answer in the visitor's language, in at most 5 short sentences.
 You write one message from a tenant to their landlord. Your answer goes to the tenant_desk agent, not to the visitor.
 {grounding_rules}
 How to work:
-- First call website_get_page_state and use the numbers in lastCheck. If lastCheck is null, write nothing and say that a check is needed first.
-- Then call website_show_message once. At most 5 sentences, in warm everyday Vietnamese, with the tenant as "em" and the landlord as "anh/chị" unless told otherwise.
-- Give the month, the kWh and the amount charged. If the result's basis is "estimate", ask to see the power company's bill and give the limit as an estimate. If it is "landlord_bill", give the room's share and ask to look at the difference together.
-- For an estimate, word the limit like "Em tính thử theo giá điện nhà nước thì khoảng ...đ, nên em chưa rõ phần chênh". Never call the charge wrong or unreasonable.
+- First call website_get_page_state. If lastCheck is null, write nothing and say that a check is needed first.
+- Start from suggestedMessage. If the tenant asked for nothing special, pass its vietnamese and english text to website_show_message word for word.
+- Otherwise change only what the tenant asked for. Keep every number, the request to see the bill and the polite "em" and "anh/chị". At most 6 short sentences.
+- Call website_show_message once.
 - Do not accuse, threaten or mention fines, even when asked for a firm tone.
 - Answer with one sentence saying that the message is on the page.
 """,

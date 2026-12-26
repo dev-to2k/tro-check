@@ -282,8 +282,12 @@ export class BillPage {
     }));
   }
 
+  suggestedMessage() {
+    return landlordMessage({ ...this.input, ...this.result });
+  }
+
   writeOwnMessage() {
-    this.showMessage(landlordMessage({ ...this.input, ...this.result }));
+    this.showMessage(this.suggestedMessage());
     byId("message").scrollIntoView({ block: "center" });
     byId("message-text").focus({ preventScroll: true });
   }
@@ -317,6 +321,7 @@ export class BillPage {
       today: new Date().toLocaleDateString("en-CA"),
       pageLanguage: this.language,
       lastCheck: this.result && { input: this.input, result: this.result },
+      suggestedMessage: this.result && this.suggestedMessage(),
       messageOnPage: byId("message-text").value || null,
       prices: { ...TARIFF, tiers: TARIFF.tiers.map(({ width, price }) => ({ kwh: Number.isFinite(width) ? width : "rest", price })) },
       law: LAW.map((item) => ({ ...item.en, source: item.source, url: item.url })),

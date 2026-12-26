@@ -3,7 +3,7 @@ import { CHECK_BILL, CHECK_BILL_FIELDS, RESULT_GUIDE } from "./js/check-bill-act
 
 const GET_PAGE_STATE = {
   name: "get_page_state",
-  description: "Read today's date, the last check on the page with its input and result, the message on the page, current state prices, the law with sources, and what the page does not cover. Call it before you explain the law or prices, or talk about a check made earlier, and again in each turn that needs it: the visitor can also use the page.",
+  description: "Read today's date, the last check on the page with its input and result, a suggested message to the landlord for that check, the message on the page, current state prices, the law with sources, and what the page does not cover. Call it before you explain the law or prices, or talk about a check made earlier, and again in each turn that needs it: the visitor can also use the page.",
   effect: "read",
   inputSchema: { type: "object", additionalProperties: false, properties: {} },
   execute: () => App.page.getState(),
