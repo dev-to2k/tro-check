@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tro_check",
+      "front_man": "tenant_desk",
+      "aliases": [
+        "tro_check",
+        "tenant_desk"
+      ],
+      "url": "tro_check"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

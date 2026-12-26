@@ -1,0 +1,79 @@
+{
+  "brand": "Trọ Check Assistant",
+  "networks": [
+    {
+      "name": "tro_check",
+      "front_man": "tenant_desk",
+      "hocon": "./tro_check.network.json",
+      "description": "Tell me the month, kWh, people in the room and amount charged. I check it against state electricity prices in Vietnam.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "I live alone, used 120 kWh in December 2026 and my landlord charged 480,000 VND. Is that too much?",
+        "Phòng tôi 3 người, tháng 11/2026 dùng 150 số, chủ trọ thu 600 nghìn. Có lố không?",
+        "My landlord's bill says 850 kWh and 2,650,000 VND for December 2026. My room used 120 kWh, one person, and paid 420,000 VND. Is that fair?",
+        "How many people does my landlord need to declare for me to get the lower price tiers?",
+        "Can you report my landlord to the power company for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site. Other sites may call check_bill through the bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tro_check",
+    "front_man": "tenant_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#17140c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tro_check",
+        "front_man": "tenant_desk",
+        "aliases": [
+          "tro_check",
+          "tenant_desk"
+        ],
+        "url": "tro_check"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_page_state",
+      "check_bill",
+      "fill_and_check",
+      "show_message"
+    ]
+  }
+}
