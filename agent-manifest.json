@@ -73,6 +73,7 @@
       "get_page_state",
       "check_bill",
       "fill_and_check",
+      "show_ready_message",
       "show_message"
     ]
   }

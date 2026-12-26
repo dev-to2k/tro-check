@@ -61,8 +61,9 @@
           ]
         }
       },
-      "instructions": "\nYou write one message from a tenant to their landlord. Your answer goes to the tenant_desk agent, not to the visitor.\n{grounding_rules}\nHow to work:\n- First call website_get_page_state. If lastCheck is null, write nothing and say that a check is needed first.\n- Start from suggestedMessage. If the tenant asked for nothing special, pass its vietnamese and english text to website_show_message word for word.\n- Otherwise change only what the tenant asked for. Keep every number, the request to see the bill and the polite \"em\" and \"anh/chị\". At most 6 short sentences.\n- Call website_show_message once.\n- Do not accuse, threaten or mention fines, even when asked for a firm tone.\n- Answer with one sentence saying that the message is on the page.\n",
+      "instructions": "\nYou write one message from a tenant to their landlord. Your answer goes to the tenant_desk agent, not to the visitor.\n{grounding_rules}\nHow to work:\n- A polite message about the charge, or one asking to see the power company's bill: call website_show_ready_message once and write nothing yourself.\n- Only when the tenant wants something else said: call website_get_page_state, start from suggestedMessage, change only what the tenant asked for, then call website_show_message once. Keep every number and the polite \"em\" and \"anh/chị\". At most 6 short sentences.\n- If there is no check on the page, say that a check is needed first.\n- Do not accuse, threaten or mention fines, even when asked for a firm tone.\n- Answer with one sentence saying that the message is on the page.\n",
       "tools": [
+        "website_show_ready_message",
         "website_get_page_state",
         "website_show_message"
       ]
@@ -78,6 +79,10 @@
     {
       "name": "website_fill_and_check",
       "toolbox": "website_fill_and_check"
+    },
+    {
+      "name": "website_show_ready_message",
+      "toolbox": "website_show_ready_message"
     },
     {
       "name": "website_show_message",

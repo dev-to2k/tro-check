@@ -32,7 +32,7 @@ All arithmetic is in `js/tariff.js`. The model never does it.
 | Agent | Job | Actions |
 | --- | --- | --- |
 | `tenant_desk` | Collects the numbers, checks the bill, explains the rule | `get_page_state`, `check_bill`, `fill_and_check` |
-| `message_writer` | Puts a message to the landlord on the page | `get_page_state`, `show_message` |
+| `message_writer` | Puts a message to the landlord on the page | `get_page_state`, `show_ready_message`, `show_message` |
 
 Nothing is ever sent. The tenant edits and sends the message.
 

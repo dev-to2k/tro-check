@@ -17,9 +17,17 @@ const FILL_AND_CHECK = {
   execute: (args) => App.page.fillAndCheck(args),
 };
 
+const SHOW_READY_MESSAGE = {
+  name: "show_ready_message",
+  description: "Put the page's own ready message in the message box. It is polite, in Vietnamese with an English translation, has the numbers of the last check and asks to see the power company's bill. Use it whenever the visitor asks for nothing beyond that. It replaces the message on the page. Nothing is sent.",
+  effect: "write",
+  inputSchema: { type: "object", additionalProperties: false, properties: {} },
+  execute: () => App.page.showReadyMessage(),
+};
+
 const SHOW_MESSAGE = {
   name: "show_message",
-  description: "Put a message to the landlord in the page's message box, where the visitor can edit and copy it. Call it only when the visitor asks for a message. It replaces the message on the page. Nothing is sent.",
+  description: "Put a message you wrote to the landlord in the page's message box, where the visitor can edit and copy it. Call it only when the visitor wants something said that the ready message does not say. It replaces the message on the page. Nothing is sent.",
   effect: "write",
   inputSchema: {
     type: "object",
@@ -37,5 +45,6 @@ export function registerActions(actions) {
   actions.register(GET_PAGE_STATE);
   actions.register(CHECK_BILL);
   actions.register(FILL_AND_CHECK);
+  actions.register(SHOW_READY_MESSAGE);
   actions.register(SHOW_MESSAGE);
 }

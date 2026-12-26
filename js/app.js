@@ -286,6 +286,11 @@ export class BillPage {
     return landlordMessage({ ...this.input, ...this.result });
   }
 
+  showReadyMessage() {
+    if (!this.result) return { ok: false, reason: "There is no check on the page yet. A check is needed before a message." };
+    return this.showMessage(this.suggestedMessage());
+  }
+
   writeOwnMessage() {
     this.showMessage(this.suggestedMessage());
     byId("message").scrollIntoView({ block: "center" });
