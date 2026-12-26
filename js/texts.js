@@ -127,7 +127,7 @@ export const TEXTS = {
     explainWithinBill: "Splitting the bill by kWh, your room owes {limit}.",
     octoberNote: "A November 2026 bill may include some October days at the old prices, so the real cost can differ a little.",
     breakdown: "See the calculation",
-    breakdownIntro: "{occupants} in the room get {quota} of one household's tiers. VAT {vat}.",
+    breakdownIntro: "People in the room: {occupants}. Quota: {quota} of one household's tiers. VAT {vat}.",
     colKwh: "kWh",
     colPrice: "Price",
     colAmount: "Amount",
